@@ -6,4 +6,8 @@ exec podman run -it --rm \
 	--read-only=false \
 	--security-opt=no-new-privileges \
 	--userns=host \
+	--network=host \
+	--env-file=$HOME/.config/api-keys.env \
+	--env VISUAL=vim \
+	--workdir /home/agent/workspace/ess_ansible \
 	localhost/open-code:latest
