@@ -12,6 +12,7 @@
 # Then it drops privileges with setpriv and execs the command.
 # If the container is already started as non-root (e.g. podman
 # --userns=keep-id or docker --user), it only execs the command.
+set -x
 set -euo pipefail
 
 log() { echo "entrypoint: $*" >&2; }

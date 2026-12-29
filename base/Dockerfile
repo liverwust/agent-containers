@@ -8,9 +8,9 @@
 #     by entrypoint.sh from HOST_USER/HOST_UID/HOST_GID/HOST_HOME, so host paths
 #     (projects, pnpm store, opencode dirs) can be mounted at the SAME absolute
 #     path as on the host.
-FROM node:26 AS node
+FROM registry.nas.nasa.gov/library/docker/node:26 AS node
 
-FROM ubuntu:26.04
+FROM registry.nas.nasa.gov/library/docker/ubuntu:26.04
 
 ARG TARGETARCH
 ARG DEBIAN_FRONTEND=noninteractive
@@ -60,17 +60,17 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*
 
 # 4. Static binaries copied from official images.
-COPY --from=oven/bun:1 /usr/local/bin/bun /usr/local/bin/bun
+COPY --from=registry.nas.nasa.gov/library/docker/oven/bun:1 /usr/local/bin/bun /usr/local/bin/bun
 RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
 # Pinned: bump deliberately (https://github.com/grafana/k6/releases).
-COPY --from=grafana/k6:2.3.0 /usr/bin/k6 /usr/local/bin/k6
+COPY --from=registry.nas.nasa.gov/library/docker/grafana/k6:2.3.0 /usr/bin/k6 /usr/local/bin/k6
 # Pinned: bump deliberately (https://github.com/astral-sh/uv/releases).
-COPY --from=ghcr.io/astral-sh/uv:0.12.23 /uv /uvx /usr/local/bin/
+COPY --from=registry.nas.nasa.gov/library/ghcr/astral-sh/uv:0.12.23 /uv /uvx /usr/local/bin/
 RUN k6 version && uv --version && bun --version
 # Docker CLI + compose/buildx plugins for the host daemon (docker.sock mount).
 # Pinned major: bump deliberately (https://hub.docker.com/_/docker).
-COPY --from=docker:29-cli /usr/local/bin/docker /usr/local/bin/docker
-COPY --from=docker:29-cli /usr/local/libexec/docker/cli-plugins /usr/local/libexec/docker/cli-plugins
+COPY --from=registry.nas.nasa.gov/library/docker/docker:29-cli /usr/local/bin/docker /usr/local/bin/docker
+COPY --from=registry.nas.nasa.gov/library/docker/docker:29-cli /usr/local/libexec/docker/cli-plugins /usr/local/libexec/docker/cli-plugins
 RUN docker --version && docker compose version && docker buildx version
 
 # 5. Chromium (Playwright build) + its system deps, in a system-wide location.

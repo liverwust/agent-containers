@@ -2,3 +2,5 @@
 certs/
 open-code/ca-certificates/*
 !open-code/ca-certificates/.gitkeep
+home/*
+!home/.gitkeep
