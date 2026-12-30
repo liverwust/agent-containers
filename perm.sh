@@ -1,8 +1,6 @@
 #!/bin/sh
 
-find home/agent \
-	-user lwust \
-	-execdir chown 2147484647 {} \;
+chown -R 2147484647 home/agent
 
 find home/agent \
 	-type d \
