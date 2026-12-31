@@ -12,4 +12,4 @@ RUN npm install -g @opencode/cli @anthropic-ai/claude-code && \
 
 ENV OPENCODE_DISABLE_AUTOUPDATE=true
 
-CMD ["opencode"]
+CMD ["/bin/bash"]

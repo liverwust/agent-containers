@@ -10,5 +10,5 @@ exec podman run -it --rm \
 	--network=host \
 	--env-file=$HOME/.config/api-keys.env \
 	--env VISUAL=vim \
-	--workdir /home/agent/workspace/ess-autodocs \
+	--workdir /home/agent/workspace \
 	localhost/open-code:latest
