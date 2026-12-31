@@ -13,3 +13,5 @@ find home/agent \
 find home/agent \
 	-type f \
 	-execdir setfacl -m user:lwust:rw {} \;
+
+chmod 1777 tmp
